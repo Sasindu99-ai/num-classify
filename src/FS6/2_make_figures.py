@@ -133,13 +133,16 @@ def plot_3_ring_feature_profile(
 ) -> None:
     """
     Figure 3: Mean ring-feature profile per digit class (0 to 9) across the 14 concentric rings.
-    Includes a 2D Heatmap (Top) and Line Profiles (Bottom) for direct interpretability.
+    Includes a 2D Heatmap (Top), Mean-Only Line Profiles (Middle), and Mean ± 1 Std Line Profiles (Bottom).
     """
     print("[3/5] Generating Figure 3: ring_feature_profile.png...")
     feat_cols = [f"ring_{k:02d}" for k in range(14)]
     grouped = df_train.groupby("label")[feat_cols].mean()
+    grouped_std = df_train.groupby("label")[feat_cols].std()
 
-    fig, (ax_heat, ax_line) = plt.subplots(2, 1, figsize=(12, 10), dpi=300, gridspec_kw={"height_ratios": [1, 1.2]})
+    fig, (ax_heat, ax_line_mean, ax_line_std) = plt.subplots(
+        3, 1, figsize=(12, 15), dpi=300, gridspec_kw={"height_ratios": [1, 1.1, 1.1]}
+    )
 
     # 1. Heatmap
     cax = ax_heat.imshow(grouped.to_numpy(), cmap="viridis", aspect="auto")
@@ -160,28 +163,41 @@ def plot_3_ring_feature_profile(
             color = "white" if val < 0.12 else "black"
             ax_heat.text(k, d, f"{val:.2f}", ha="center", va="center", color=color, fontsize=8)
 
-    # 2. Line Profile comparing structural topologies
+    # 2 & 3. Line Profiles: Mean Only (Middle) and Mean ± 1 Std (Bottom)
     rings = range(14)
-    # Highlight distinctive digits: '0' (hollow center), '1' (narrow center stroke), '8' (dense loops)
     markers = ["o", "s", "^", "v", "<", ">", "p", "*", "D", "h"]
-    for digit in range(10):
-        ax_line.plot(
-            rings,
-            grouped.iloc[digit].to_numpy(),
-            label=f"Digit {digit}",
-            marker=markers[digit],
-            markersize=5,
-            linewidth=1.8,
-            alpha=0.85,
-        )
+    for ax_line, show_std, title in [
+        (ax_line_mean, False, "Concentric Ring Density Profiles by Digit Class (Mean Only)"),
+        (ax_line_std, True, "Concentric Ring Density Profiles by Digit Class (Mean ± 1 Std)"),
+    ]:
+        for digit in range(10):
+            mean_vals = grouped.iloc[digit].to_numpy()
+            (line,) = ax_line.plot(
+                rings,
+                mean_vals,
+                label=f"Digit {digit}",
+                marker=markers[digit],
+                markersize=5,
+                linewidth=1.8,
+                alpha=0.85,
+            )
+            if show_std:
+                std_vals = grouped_std.iloc[digit].to_numpy()
+                ax_line.fill_between(
+                    rings,
+                    np.clip(mean_vals - std_vals, 0.0, 1.0),
+                    np.clip(mean_vals + std_vals, 0.0, 1.0),
+                    color=line.get_color(),
+                    alpha=0.12,
+                )
 
-    ax_line.set_title("Concentric Ring Density Profiles by Digit Class", fontsize=12, fontweight="bold")
-    ax_line.set_xlabel("Concentric Ring Index (0 = Outer Border, 13 = Center 2x2)", fontsize=11)
-    ax_line.set_ylabel("Mean Contour Density (Fraction of White Edge Pixels)", fontsize=11)
-    ax_line.set_xticks(range(14))
-    ax_line.set_xticklabels([f"R{k:02d}" for k in range(14)])
-    ax_line.grid(True, linestyle="--", alpha=0.5)
-    ax_line.legend(bbox_to_anchor=(1.02, 1), loc="upper left", title="Digit", frameon=True)
+        ax_line.set_title(title, fontsize=12, fontweight="bold")
+        ax_line.set_xlabel("Concentric Ring Index (0 = Outer Border, 13 = Center 2x2)", fontsize=11)
+        ax_line.set_ylabel("Mean Contour Density (Fraction of White Edge Pixels)", fontsize=11)
+        ax_line.set_xticks(range(14))
+        ax_line.set_xticklabels([f"R{k:02d}" for k in range(14)])
+        ax_line.grid(True, linestyle="--", alpha=0.5)
+        ax_line.legend(bbox_to_anchor=(1.02, 1), loc="upper left", title="Digit", frameon=True)
 
     plt.tight_layout()
     fig.savefig(save_path, bbox_inches="tight")
