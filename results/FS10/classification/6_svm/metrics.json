@@ -1,0 +1,12 @@
+{
+  "fs": "FS10",
+  "model": "Support Vector Machine (SVM)",
+  "val_acc": 98.3,
+  "test_acc": 98.39,
+  "macro_f1": 0.9837712571856274,
+  "roc_auc": 0.9979140386065326,
+  "train_time_s": 21.730258226394653,
+  "best_cohort": "Clean (54k)",
+  "n_components": 24,
+  "best_params": "C=5.0, gamma=scale"
+}

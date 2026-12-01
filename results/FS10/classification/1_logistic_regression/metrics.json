@@ -1,0 +1,12 @@
+{
+  "fs": "FS10",
+  "model": "Logistic Regression",
+  "val_acc": 88.53333333333333,
+  "test_acc": 89.44,
+  "macro_f1": 0.8925213346907703,
+  "roc_auc": 0.990466692189162,
+  "train_time_s": 0.8539879322052002,
+  "best_cohort": "Clean (54k)",
+  "n_components": 24,
+  "best_params": "C=1.0"
+}

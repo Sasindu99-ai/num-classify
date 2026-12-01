@@ -1,0 +1,16 @@
+{
+  "fs": "{fs}",
+  "model": "Agglomerative Hierarchical Clustering",
+  "n_components": 28,
+  "best_linkage": "ward",
+  "best_sil_k": 2,
+  "best_sil": 0.20235314965248108,
+  "best_ari_k": 13,
+  "best_ari": 0.256347352778317,
+  "k10_sil": 0.0699988529086113,
+  "k10_db": 2.277925359201999,
+  "k10_ari": 0.23581808526270262,
+  "k10_nmi": 0.37020071337775246,
+  "k10_purity": 0.45825,
+  "runtime_s": 120.3193850517273
+}

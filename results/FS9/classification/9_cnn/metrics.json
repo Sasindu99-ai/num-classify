@@ -1,0 +1,12 @@
+{
+  "fs": "FS9",
+  "model": "1D Convolutional Neural Network (CNN)",
+  "val_acc": 95.66666666666667,
+  "test_acc": 95.78999999999999,
+  "macro_f1": 0.9575160163132566,
+  "roc_auc": 0.998609199566015,
+  "train_time_s": 173.07103419303894,
+  "best_cohort": "Augmented (162k)",
+  "n_components": 56,
+  "best_params": "blocks=3, ks=5, drop=0.25, lr=0.002"
+}

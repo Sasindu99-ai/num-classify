@@ -1,0 +1,12 @@
+{
+  "fs": "FS10",
+  "model": "K-Nearest Neighbors",
+  "val_acc": 98.06666666666666,
+  "test_acc": 97.91,
+  "macro_f1": 0.9788891662660788,
+  "roc_auc": 0.9969185021781239,
+  "train_time_s": 0.03304314613342285,
+  "best_cohort": "Augmented (162k)",
+  "n_components": 24,
+  "best_params": "k=5, distance, euclidean"
+}

@@ -1,0 +1,12 @@
+{
+  "fs": "FS7",
+  "model": "Random Forest",
+  "val_acc": 84.25,
+  "test_acc": 84.06,
+  "macro_f1": 0.8363351783290994,
+  "roc_auc": 0.9841836724965422,
+  "train_time_s": 8.050647020339966,
+  "best_cohort": "Clean (54k)",
+  "n_components": 28,
+  "best_params": "n=200, depth=None, mf=sqrt"
+}

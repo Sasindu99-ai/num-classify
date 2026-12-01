@@ -1,0 +1,12 @@
+{
+  "fs": "FS10",
+  "model": "Gaussian Naive Bayes",
+  "val_acc": 86.68333333333334,
+  "test_acc": 87.83,
+  "macro_f1": 0.8774877027214039,
+  "roc_auc": 0.9886050501137221,
+  "train_time_s": 0.022023916244506836,
+  "best_cohort": "Clean (54k)",
+  "n_components": 24,
+  "best_params": "var_smoothing=0.001"
+}

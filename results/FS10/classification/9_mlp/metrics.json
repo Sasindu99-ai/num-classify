@@ -1,0 +1,12 @@
+{
+  "fs": "FS10",
+  "model": "Multilayer Perceptron (MLP)",
+  "val_acc": 99.01666666666667,
+  "test_acc": 99.0,
+  "macro_f1": 0.9899211753375884,
+  "roc_auc": 0.999939810561601,
+  "train_time_s": 125.20800304412842,
+  "best_cohort": "Augmented (162k)",
+  "n_components": 24,
+  "best_params": "hidden=(256, 128, 64), drop=0.25, lr=0.002"
+}

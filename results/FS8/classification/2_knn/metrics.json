@@ -1,0 +1,12 @@
+{
+  "fs": "FS8",
+  "model": "K-Nearest Neighbors",
+  "val_acc": 83.7,
+  "test_acc": 82.78999999999999,
+  "macro_f1": 0.82385006800234,
+  "roc_auc": 0.9622838317929758,
+  "train_time_s": 0.005999088287353516,
+  "best_cohort": "Clean (54k)",
+  "n_components": 28,
+  "best_params": "k=7, distance, manhattan"
+}

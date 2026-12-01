@@ -1,0 +1,12 @@
+{
+  "fs": "FS8",
+  "model": "Random Forest",
+  "val_acc": 84.2,
+  "test_acc": 83.39999999999999,
+  "macro_f1": 0.8308687509267999,
+  "roc_auc": 0.9811479215356919,
+  "train_time_s": 14.758467674255371,
+  "best_cohort": "Clean (54k)",
+  "n_components": 28,
+  "best_params": "n=200, depth=25, mf=sqrt"
+}

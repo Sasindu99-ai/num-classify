@@ -1,0 +1,17 @@
+{
+  "fs": "{fs}",
+  "model": "Gaussian Mixture Models (GMM)",
+  "n_components": 28,
+  "best_cov": "full",
+  "best_bic_k": 15,
+  "best_sil_k": 2,
+  "best_sil": 0.07861384749412537,
+  "best_ari_k": 14,
+  "best_ari": 0.21209211188164895,
+  "k10_sil": 0.024273091927170753,
+  "k10_db": 3.4183494249643176,
+  "k10_ari": 0.19535730702028817,
+  "k10_nmi": 0.34304608447108015,
+  "k10_purity": 0.41703703703703704,
+  "runtime_s": 338.0586178302765
+}

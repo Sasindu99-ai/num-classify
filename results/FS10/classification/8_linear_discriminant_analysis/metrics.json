@@ -1,0 +1,12 @@
+{
+  "fs": "FS10",
+  "model": "Linear Discriminant Analysis",
+  "val_acc": 86.15,
+  "test_acc": 86.92,
+  "macro_f1": 0.8673417316699237,
+  "roc_auc": 0.9869204701213304,
+  "train_time_s": 0.09148502349853516,
+  "best_cohort": "Clean (54k)",
+  "n_components": 24,
+  "best_params": "solver=lsqr, shrinkage=None"
+}

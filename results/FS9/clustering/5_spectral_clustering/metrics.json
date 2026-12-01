@@ -1,0 +1,16 @@
+{
+  "fs": "{fs}",
+  "model": "Spectral Clustering",
+  "n_components": 56,
+  "best_affinity": "nearest_neighbors",
+  "best_sil_k": 2,
+  "best_sil": 0.19154158234596252,
+  "best_ari_k": 12,
+  "best_ari": 0.37440710782542136,
+  "k10_sil": 0.034591127187013626,
+  "k10_db": 2.119832268638979,
+  "k10_ari": 0.3555897080616538,
+  "k10_nmi": 0.5623337753306895,
+  "k10_purity": 0.6098333333333333,
+  "runtime_s": 95.24693441390991
+}

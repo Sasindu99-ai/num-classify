@@ -1,0 +1,12 @@
+{
+  "fs": "FS8",
+  "model": "1D Convolutional Neural Network (CNN)",
+  "val_acc": 87.85,
+  "test_acc": 87.06,
+  "macro_f1": 0.8681521436215707,
+  "roc_auc": 0.9881344382345001,
+  "train_time_s": 53.35176086425781,
+  "best_cohort": "Clean (54k)",
+  "n_components": 28,
+  "best_params": "blocks=3, ks=5, drop=0.25, lr=0.002"
+}

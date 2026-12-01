@@ -1,0 +1,13 @@
+{
+  "fs": "{fs}",
+  "model": "DBSCAN",
+  "n_components": 16,
+  "best_eps": 2.095,
+  "best_min_samples": 20,
+  "best_n_clusters": 6,
+  "best_noise_pct": 49.29,
+  "best_sil": 0.028254397213459015,
+  "best_ari": 0.16894732344639982,
+  "best_nmi": 0.3955218872642781,
+  "runtime_s": 19.068806648254395
+}

@@ -1,0 +1,12 @@
+{
+  "fs": "FS7",
+  "model": "Support Vector Machine (SVM)",
+  "val_acc": 85.05,
+  "test_acc": 85.36,
+  "macro_f1": 0.8498525428396928,
+  "roc_auc": 0.9729805678132388,
+  "train_time_s": 19.711140871047974,
+  "best_cohort": "Clean (54k)",
+  "n_components": 28,
+  "best_params": "C=5.0, gamma=0.05"
+}

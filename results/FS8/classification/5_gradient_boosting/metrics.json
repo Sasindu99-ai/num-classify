@@ -1,0 +1,12 @@
+{
+  "fs": "FS8",
+  "model": "Gradient Boosting",
+  "val_acc": 86.76666666666667,
+  "test_acc": 85.9,
+  "macro_f1": 0.8569828564152389,
+  "roc_auc": 0.98572680544961,
+  "train_time_s": 30.47903323173523,
+  "best_cohort": "Clean (54k)",
+  "n_components": 28,
+  "best_params": "lr=0.1, iter=150, leaves=63"
+}

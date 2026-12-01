@@ -1,0 +1,12 @@
+{
+  "fs": "FS10",
+  "model": "Decision Tree",
+  "val_acc": 86.23333333333333,
+  "test_acc": 85.78,
+  "macro_f1": 0.8553488000968901,
+  "roc_auc": 0.9198532283026634,
+  "train_time_s": 7.807259798049927,
+  "best_cohort": "Clean (54k)",
+  "n_components": 24,
+  "best_params": "entropy, depth=20, leaf=1"
+}

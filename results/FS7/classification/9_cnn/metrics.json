@@ -1,0 +1,12 @@
+{
+  "fs": "FS7",
+  "model": "1D Convolutional Neural Network (CNN)",
+  "val_acc": 86.98333333333333,
+  "test_acc": 87.4,
+  "macro_f1": 0.8712912818209583,
+  "roc_auc": 0.9903280828705967,
+  "train_time_s": 192.74597334861755,
+  "best_cohort": "Augmented (162k)",
+  "n_components": 28,
+  "best_params": "blocks=3, ks=5, drop=0.25, lr=0.002"
+}

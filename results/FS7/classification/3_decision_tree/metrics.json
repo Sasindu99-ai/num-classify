@@ -1,0 +1,12 @@
+{
+  "fs": "FS7",
+  "model": "Decision Tree",
+  "val_acc": 74.73333333333333,
+  "test_acc": 74.17,
+  "macro_f1": 0.7369726019637735,
+  "roc_auc": 0.8935670865159228,
+  "train_time_s": 1.3676178455352783,
+  "best_cohort": "Clean (54k)",
+  "n_components": 28,
+  "best_params": "gini, depth=16, leaf=5"
+}
