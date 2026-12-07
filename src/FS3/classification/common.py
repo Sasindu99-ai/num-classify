@@ -34,3 +34,6 @@ def evaluate(model, X, y, with_auc=True):
         except Exception:
             out["roc_auc_ovr_macro"] = np.nan
     return out, pred, confusion_matrix(y, pred, labels=range(10))
+
+
+
