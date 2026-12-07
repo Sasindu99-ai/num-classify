@@ -15,7 +15,7 @@ from src.common.utils import (
     PROCESSED_DATA_DIR,
     RANDOM_SEED,
     set_seed,
-    ensure_a2_directories,
+    ensure_fs2_directories,
 )
 
 
@@ -55,7 +55,7 @@ def split_and_save_partitions(
     Guarantees strict anti-leakage: validation and test sets remain completely isolated.
     """
     set_seed(seed)
-    ensure_a2_directories()
+    ensure_fs2_directories()
 
     train_csv = RAW_DATA_DIR / "mnist_train.csv"
     test_csv = RAW_DATA_DIR / "mnist_test.csv"

@@ -1,4 +1,4 @@
-"""Classical Classifiers on Feature Set A2 (56 features).
+"""Classical Classifiers on Feature Set FS2 (56 features).
 
 Implements, trains, and evaluates 8 classical machine learning models:
   1. Logistic Regression
@@ -26,12 +26,12 @@ from sklearn.naive_bayes import GaussianNB
 from sklearn.discriminant_analysis import LinearDiscriminantAnalysis
 
 from src.common.utils import (
-    MODELS_A2_DIR,
+    MODELS_FS2_DIR,
     RANDOM_SEED,
     set_seed,
-    ensure_a2_directories,
+    ensure_fs2_directories,
 )
-from src.a2.features import load_a2_features
+from src.FS2.features import load_fs2_features
 
 
 def get_classical_models(seed: int = RANDOM_SEED) -> dict:
@@ -91,15 +91,15 @@ def train_and_evaluate_classical_models(
     knn_sample_limit: int = 40000,
     svm_sample_limit: int = 30000,
 ) -> dict:
-    """Train all 8 classical classifiers on Feature Set A2, evaluate on validation and test sets."""
+    """Train all 8 classical classifiers on Feature Set FS2, evaluate on validation and test sets."""
     set_seed(RANDOM_SEED)
-    ensure_a2_directories()
+    ensure_fs2_directories()
 
     print("=" * 70)
-    print("TRAINING 8 CLASSICAL CLASSIFIERS ON FEATURE SET A2 (56 FEATURES)")
+    print("TRAINING 8 CLASSICAL CLASSIFIERS ON FEATURE SET FS2 (56 FEATURES)")
     print("=" * 70)
 
-    X_train, y_train, X_val, y_val, X_test, y_test = load_a2_features(standardized=True)
+    X_train, y_train, X_val, y_val, X_test, y_test = load_fs2_features(standardized=True)
     models = get_classical_models(RANDOM_SEED)
     results = {}
 
@@ -141,7 +141,7 @@ def train_and_evaluate_classical_models(
         test_acc = np.mean(y_test_pred == y_test)
 
         safe_name = name.lower().replace(" ", "_").replace("(", "").replace(")", "").replace("-", "_")
-        model_save_path = MODELS_A2_DIR / f"{safe_name}.joblib"
+        model_save_path = MODELS_FS2_DIR / f"{safe_name}.joblib"
         joblib.dump(model, model_save_path)
         model_size_mb = os.path.getsize(model_save_path) / (1024 * 1024)
 
@@ -163,7 +163,7 @@ def train_and_evaluate_classical_models(
             "safe_name": safe_name,
         }
 
-    predictions_path = MODELS_A2_DIR / "classical_predictions.joblib"
+    predictions_path = MODELS_FS2_DIR / "classical_predictions.joblib"
     joblib.dump(
         {
             name: {

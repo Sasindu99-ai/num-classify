@@ -1,4 +1,4 @@
-"""Visualization and Structural Interpretation of Feature Set A2 Clustering.
+"""Visualization and Structural Interpretation of Feature Set FS2 Clustering.
 
 Generates:
   1. 2-D Projections using PCA, t-SNE, and UMAP (Cluster ID vs. True Label).
@@ -21,24 +21,24 @@ from sklearn.manifold import TSNE
 import umap
 
 from src.common.utils import (
-    MODELS_A2_DIR,
-    FIGURES_A2_DIR,
+    MODELS_FS2_DIR,
+    FIGURES_FS2_DIR,
     RANDOM_SEED,
     set_seed,
-    ensure_a2_directories,
+    ensure_fs2_directories,
 )
-from src.a2.features import load_pathA_2D
+from src.FS2.features import load_pathA_2D
 
 
 def generate_all_clustering_visualizations():
     set_seed(RANDOM_SEED)
-    ensure_a2_directories()
+    ensure_fs2_directories()
 
     print("=" * 70)
     print("GENERATING CLUSTERING VISUALIZATIONS & STRUCTURAL PROJECTIONS")
     print("=" * 70)
 
-    results_path = MODELS_A2_DIR / "clustering_results.joblib"
+    results_path = MODELS_FS2_DIR / "clustering_results.joblib"
     if not results_path.exists():
         raise FileNotFoundError(f"Missing {results_path}. Run cluster_models.py first.")
 
@@ -83,9 +83,9 @@ def generate_all_clustering_visualizations():
         axes[row_idx, 1].axis("off")
         fig.colorbar(sc2, ax=axes[row_idx, 1], ticks=range(10), label="Digit Class", fraction=0.046, pad=0.04)
 
-    plt.suptitle("2-D Manifold Projections of Feature Set A2: Discovered Clusters vs. Ground Truth", fontsize=13, fontweight="bold", y=1.005)
+    plt.suptitle("2-D Manifold Projections of Feature Set FS2: Discovered Clusters vs. Ground Truth", fontsize=13, fontweight="bold", y=1.005)
     plt.tight_layout()
-    proj_path = FIGURES_A2_DIR / "clustering_manifold_projections.png"
+    proj_path = FIGURES_FS2_DIR / "clustering_manifold_projections.png"
     plt.savefig(proj_path, dpi=300, bbox_inches="tight")
     plt.close()
     print(f"  -> Saved manifold projections to: {proj_path.resolve()}")
@@ -108,10 +108,10 @@ def generate_all_clustering_visualizations():
             cbar=True,
             ax=axes[ax_idx],
         )
-        axes[ax_idx].set_title(f"Contingency Matrix: {alg_name} on Feature Set A2", fontsize=11, fontweight="bold")
+        axes[ax_idx].set_title(f"Contingency Matrix: {alg_name} on Feature Set FS2", fontsize=11, fontweight="bold")
 
     plt.tight_layout()
-    contingency_path = FIGURES_A2_DIR / "cluster_contingency_heatmaps.png"
+    contingency_path = FIGURES_FS2_DIR / "cluster_contingency_heatmaps.png"
     plt.savefig(contingency_path, dpi=300, bbox_inches="tight")
     plt.close()
     print(f"  -> Saved contingency heatmaps to: {contingency_path.resolve()}")
@@ -121,7 +121,7 @@ def generate_all_clustering_visualizations():
     plt.figure(figsize=(10, 5))
     cluster_counts = np.bincount(kmeans_labels, minlength=10)
     bars = plt.bar(range(10), cluster_counts, color="#2ca02c", edgecolor="black", alpha=0.85)
-    plt.title("Cluster Size Distribution (k-Means on Feature Set A2, N = 10,000)", fontsize=12, fontweight="bold")
+    plt.title("Cluster Size Distribution (k-Means on Feature Set FS2, N = 10,000)", fontsize=12, fontweight="bold")
     plt.xlabel("Cluster ID (0–9)", fontsize=11)
     plt.ylabel("Number of Assigned Samples", fontsize=11)
     plt.xticks(range(10))
@@ -132,7 +132,7 @@ def generate_all_clustering_visualizations():
         plt.text(bar.get_x() + bar.get_width() / 2.0, h + 20, f"{h:,}", ha="center", va="bottom", fontsize=9)
 
     plt.tight_layout()
-    size_path = FIGURES_A2_DIR / "cluster_size_distributions.png"
+    size_path = FIGURES_FS2_DIR / "cluster_size_distributions.png"
     plt.savefig(size_path, dpi=300)
     plt.close()
     print(f"  -> Saved cluster size distributions to: {size_path.resolve()}")
@@ -169,7 +169,7 @@ def generate_all_clustering_visualizations():
 
     plt.suptitle("Representative Digits per Discovered Cluster: Centroids/Medoids (Top) vs. Boundary Outliers (Bottom)", fontsize=11, fontweight="bold", y=1.02)
     plt.tight_layout()
-    rep_path = FIGURES_A2_DIR / "cluster_representative_samples.png"
+    rep_path = FIGURES_FS2_DIR / "cluster_representative_samples.png"
     plt.savefig(rep_path, dpi=300, bbox_inches="tight")
     plt.close()
     print(f"  -> Saved representative samples to: {rep_path.resolve()}")

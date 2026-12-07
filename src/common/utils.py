@@ -1,6 +1,6 @@
 """Utility functions, configuration constants, and standard paths for EE5130 Mini Project.
 
-Shared across all feature representation pipelines (A1, A2, A3, B1, B2, B3).
+Shared across all feature representation pipelines (A1, FS2, A3, B1, B2, B3).
 """
 
 from pathlib import Path
@@ -19,13 +19,13 @@ AUGMENTED_DIR = DATA_DIR / "augmented"
 AUGMENTED_RAW_DIR = AUGMENTED_DIR / "raw"
 AUGMENTED_CONTOUR_DIR = AUGMENTED_DIR / "contour"
 
-# Feature Set A2 specific storage paths
-FEATURES_A2_DIR = DATA_DIR / "features" / "a2"
-RESULTS_A2_DIR = PROJECT_ROOT / "results" / "a2"
-FIGURES_A2_DIR = RESULTS_A2_DIR / "figures"
-TABLES_A2_DIR = RESULTS_A2_DIR / "tables"
-CONFUSION_MATRICES_A2_DIR = RESULTS_A2_DIR / "confusion_matrices"
-MODELS_A2_DIR = RESULTS_A2_DIR / "models"
+# Feature Set FS2 specific storage paths
+FEATURES_FS2_DIR = DATA_DIR / "features" / "FS2"
+RESULTS_FS2_DIR = PROJECT_ROOT / "results" / "FS2"
+FIGURES_FS2_DIR = RESULTS_FS2_DIR / "figures"
+TABLES_FS2_DIR = RESULTS_FS2_DIR / "tables"
+CONFUSION_MATRICES_FS2_DIR = RESULTS_FS2_DIR / "confusion_matrices"
+MODELS_FS2_DIR = RESULTS_FS2_DIR / "models"
 
 
 def set_seed(seed: int = RANDOM_SEED) -> None:
@@ -43,17 +43,17 @@ def set_seed(seed: int = RANDOM_SEED) -> None:
         pass
 
 
-def ensure_a2_directories() -> None:
-    """Ensure all required Feature Set A2 data and result directories exist."""
+def ensure_fs2_directories() -> None:
+    """Ensure all required Feature Set FS2 data and result directories exist."""
     for directory in [
         PROCESSED_DATA_DIR,
         AUGMENTED_RAW_DIR,
-        FEATURES_A2_DIR,
-        RESULTS_A2_DIR,
-        FIGURES_A2_DIR,
-        TABLES_A2_DIR,
-        CONFUSION_MATRICES_A2_DIR,
-        MODELS_A2_DIR,
+        FEATURES_FS2_DIR,
+        RESULTS_FS2_DIR,
+        FIGURES_FS2_DIR,
+        TABLES_FS2_DIR,
+        CONFUSION_MATRICES_FS2_DIR,
+        MODELS_FS2_DIR,
     ]:
         directory.mkdir(parents=True, exist_ok=True)
 

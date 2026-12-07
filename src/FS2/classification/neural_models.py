@@ -1,7 +1,7 @@
-"""PyTorch Neural Network Classifiers: MLP (on 56 A2 Features) and CNN (on 2-D Path A Images).
+"""PyTorch Neural Network Classifiers: MLP (on 56 FS2 Features) and CNN (on 2-D Path A Images).
 
 Features:
-  - MLP trained on standardized Feature Set A2 (56 features).
+  - MLP trained on standardized Feature Set FS2 (56 features).
   - CNN trained directly on continuous [0, 1] 2-D 28x28 Path A grayscale images.
   - Full NVIDIA CUDA GPU acceleration (utilising NVIDIA GeForce RTX 5060).
   - Validation checkpointing, learning curves, and inference latency profiling.
@@ -16,16 +16,16 @@ import torch.nn as nn
 from torch.utils.data import TensorDataset, DataLoader
 
 from src.common.utils import (
-    MODELS_A2_DIR,
+    MODELS_FS2_DIR,
     RANDOM_SEED,
     set_seed,
-    ensure_a2_directories,
+    ensure_fs2_directories,
 )
-from src.a2.features import load_a2_features, load_pathA_2D
+from src.FS2.features import load_fs2_features, load_pathA_2D
 
 
 class MLPClassifier(nn.Module):
-    """Multilayer Perceptron for 56-feature Feature Set A2."""
+    """Multilayer Perceptron for 56-feature Feature Set FS2."""
 
     def __init__(self, in_features: int = 56, num_classes: int = 10):
         super().__init__()
@@ -129,7 +129,7 @@ def predict_full(model, X_arr, device, batch_size=512):
 
 def run_neural_models():
     set_seed(RANDOM_SEED)
-    ensure_a2_directories()
+    ensure_fs2_directories()
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     print("=" * 70)
@@ -137,17 +137,17 @@ def run_neural_models():
     print(f"Hardware Compute Device: {device} ({torch.cuda.get_device_name(0) if torch.cuda.is_available() else 'CPU'})")
     print("=" * 70)
 
-    # 1. Multilayer Perceptron (MLP) on 56 A2 Features
-    print("\n---> Training Multilayer Perceptron (MLP) on 56 A2 Features ...")
-    X_tr_a2, y_tr_a2, X_va_a2, y_va_a2, X_te_a2, y_te_a2 = load_a2_features(standardized=True)
+    # 1. Multilayer Perceptron (MLP) on 56 FS2 Features
+    print("\n---> Training Multilayer Perceptron (MLP) on 56 FS2 Features ...")
+    X_tr_fs2, y_tr_fs2, X_va_fs2, y_va_fs2, X_te_fs2, y_te_fs2 = load_fs2_features(standardized=True)
 
     mlp_train_loader = DataLoader(
-        TensorDataset(torch.from_numpy(X_tr_a2), torch.from_numpy(y_tr_a2)),
+        TensorDataset(torch.from_numpy(X_tr_fs2), torch.from_numpy(y_tr_fs2)),
         batch_size=256,
         shuffle=True,
     )
     mlp_val_loader = DataLoader(
-        TensorDataset(torch.from_numpy(X_va_a2), torch.from_numpy(y_va_a2)),
+        TensorDataset(torch.from_numpy(X_va_fs2), torch.from_numpy(y_va_fs2)),
         batch_size=512,
         shuffle=False,
     )
@@ -158,7 +158,7 @@ def run_neural_models():
     mlp_scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(mlp_optimizer, T_max=15)
 
     best_mlp_val_acc = 0.0
-    mlp_best_path = MODELS_A2_DIR / "mlp_best.pt"
+    mlp_best_path = MODELS_FS2_DIR / "mlp_best.pt"
 
     t0_mlp = time.perf_counter()
     for epoch in range(1, 16):
@@ -177,9 +177,9 @@ def run_neural_models():
 
     mlp.load_state_dict(torch.load(mlp_best_path, map_location=device))
     t1_mlp = time.perf_counter()
-    mlp_preds, mlp_probas = predict_full(mlp, X_te_a2, device)
-    mlp_inf_latency = (time.perf_counter() - t1_mlp) / len(X_te_a2) * 1000 * 1000
-    mlp_test_acc = np.mean(mlp_preds == y_te_a2)
+    mlp_preds, mlp_probas = predict_full(mlp, X_te_fs2, device)
+    mlp_inf_latency = (time.perf_counter() - t1_mlp) / len(X_te_fs2) * 1000 * 1000
+    mlp_test_acc = np.mean(mlp_preds == y_te_fs2)
     mlp_size_mb = os.path.getsize(mlp_best_path) / (1024 * 1024)
 
     print(f"     [MLP Final] Best Val Acc: {best_mlp_val_acc*100:.2f}% | Test Acc: {mlp_test_acc*100:.2f}%")
@@ -205,7 +205,7 @@ def run_neural_models():
     cnn_scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(cnn_optimizer, T_max=12)
 
     best_cnn_val_acc = 0.0
-    cnn_best_path = MODELS_A2_DIR / "cnn_best.pt"
+    cnn_best_path = MODELS_FS2_DIR / "cnn_best.pt"
 
     t0_cnn = time.perf_counter()
     for epoch in range(1, 13):
@@ -230,7 +230,7 @@ def run_neural_models():
 
     print(f"     [CNN Final] Best Val Acc: {best_cnn_val_acc*100:.2f}% | Test Acc: {cnn_test_acc*100:.2f}%")
 
-    neural_results_path = MODELS_A2_DIR / "neural_predictions.npz"
+    neural_results_path = MODELS_FS2_DIR / "neural_predictions.npz"
     np.savez_compressed(
         neural_results_path,
         mlp_preds=mlp_preds,

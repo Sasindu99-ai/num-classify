@@ -15,7 +15,7 @@ from sklearn.decomposition import PCA
 from sklearn.manifold import TSNE
 
 from src.common.utils import PROJECT_ROOT
-from src.a2.augmentation import load_augmented_training_set
+from src.FS2.augmentation import load_augmented_training_set
 from src.b2.contours import extract_contours
 
 

@@ -14,7 +14,7 @@ from src.common.utils import (
     AUGMENTED_RAW_DIR,
     RANDOM_SEED,
     set_seed,
-    ensure_a2_directories,
+    ensure_fs2_directories,
 )
 from src.common.data_loading import load_clean_partitions
 
@@ -63,7 +63,7 @@ def generate_augmented_training_set(
 ) -> tuple[np.ndarray, np.ndarray]:
     """Generate expanded Path A training set (162,000 samples) by combining clean originals with augmented copies."""
     set_seed(seed)
-    ensure_a2_directories()
+    ensure_fs2_directories()
     rng = np.random.default_rng(seed)
 
     X_train_clean, y_train_clean, _, _, _, _ = load_clean_partitions()

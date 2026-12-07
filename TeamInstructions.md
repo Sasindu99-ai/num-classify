@@ -18,7 +18,7 @@ num-classify/
 │   ├── augmented/                # Augmented training copies (e.g. data/augmented/raw/ for Path A)
 │   └── features/                 # Extracted feature matrices organized by representation
 │       ├── a1/                   # (Assigned Member: 784 Raw Flattened Pixels)
-│       ├── a2/                   # (Assigned: 56 Continuous Row + Col Sums + 2-D CNN)
+│       ├── FS2/                  # (Assigned: 56 Continuous Row + Col Sums + 2-D CNN)
 │       ├── a3/                   # (Assigned Member: 14 Concentric Rings)
 │       ├── b1/                   # (Assigned Member: Flattened Contour Pixels)
 │       ├── b2/                   # (Assigned Member: Contour Row + Col Sums)
@@ -28,11 +28,11 @@ num-classify/
 │   │   ├── utils.py              # Fixed SEED=42, path resolvers, CUDA device configuration
 │   │   └── data_loading.py       # Anti-leakage stratified train/val split
 │   ├── a1/                       # Submodule for Feature Set A1
-│   ├── a2/                       # === FEATURE SET A2 PACKAGE (Implemented & Verified) ===
+│   ├── FS2/                      # === FEATURE SET FS2 PACKAGE (Implemented & Verified) ===
 │   │   ├── augmentation.py       # Label-preserving Path A affine transformations (162k train set)
 │   │   ├── features.py           # 56 continuous row/col sums extraction & StandardScaler
 │   │   ├── verify_phase1.py      # Phase 1 verification assertions & diagnostic plots
-│   │   ├── classification/       # Part A: 8 Classical + PyTorch MLP (56 A2) & CNN (2-D Path A)
+│   │   ├── classification/       # Part A: 8 Classical + PyTorch MLP (56 FS2) & CNN (2-D Path A)
 │   │   ├── clustering/           # Part B: 6 Clustering algorithms + PCA ablation
 │   │   └── interactive_demo.py   # Live CLI/GUI exhibition demonstration tool
 │   ├── a3/                       # Submodule for Feature Set A3
@@ -42,7 +42,7 @@ num-classify/
 │   └── compare_all.py            # Master cross-representation aggregator & leaderboard generator
 ├── results/
 │   ├── a1/                       # Results, figures, CMs, and tables for Feature Set A1
-│   ├── a2/                       # Results, figures, CMs, and tables for Feature Set A2
+│   ├── FS2/                      # Results, figures, CMs, and tables for Feature Set FS2
 │   ├── a3/                       # Results, figures, CMs, and tables for Feature Set A3
 │   ├── b1/                       # Results, figures, CMs, and tables for Feature Set B1
 │   ├── b2/                       # Results, figures, CMs, and tables for Feature Set B2
@@ -50,7 +50,7 @@ num-classify/
 │   └── master_tables/            # Unified cross-representation master leaderboards
 ├── docs/                         # Assignment specifications and technical reports
 ├── README.md                     # Root project overview
-├── README_A2.md                  # Comprehensive documentation for Feature Set A2
+├── README_FS2.md                 # Comprehensive documentation for Feature Set FS2
 ├── TeamInstructions.md           # This document (team integration guide)
 └── requirements.txt              # Standard Python scientific stack + PyTorch with CUDA
 ```
@@ -64,13 +64,13 @@ The EE5130 project investigates two preprocessing paths and three feature repres
 | Path | Representation | Description | Features | Package Directory | Results Directory | Status |
 | :--- | :--- | :--- | :---: | :---: | :---: | :---: |
 | **Path A** (Raw Grayscale) | **A1** | Flattened Pixel Intensities | 784 | `src/a1/` | `results/a1/` | Teammate Module |
-| **Path A** (Raw Grayscale) | **A2** | **Row + Column Sums & 2-D CNN** | **56** | **`src/a2/`** | **`results/a2/`** | **✅ Completed & Verified** |
+| **Path A** (Raw Grayscale) | **FS2** | **Row + Column Sums & 2-D CNN** | **56** | **`src/FS2/`** | **`results/FS2/`** | **✅ Completed & Verified** |
 | **Path A** (Raw Grayscale) | **A3** | Concentric Ring Densities | 14 | `src/a3/` | `results/a3/` | Teammate Module |
 | **Path B** (Contours) | **B1** | Flattened Contour Pixels | 784 | `src/b1/` | `results/b1/` | Teammate Module |
 | **Path B** (Contours) | **B2** | Contour Row + Column Sums | 56 | `src/b2/` | `results/b2/` | **✅ Completed & Verified** |
 | **Path B** (Contours) | **B3** | Contour Concentric Rings | 14 | `src/b3/` | `results/b3/` | Teammate Module |
 
-👉 For an end-to-end reference implementation, mathematical formulations, and execution examples, see **[`README_A2.md`](README_A2.md)**.
+👉 For an end-to-end reference implementation, mathematical formulations, and execution examples, see **[`README_FS2.md`](README_FS2.md)**.
 
 👉 For an end-to-end reference implementation, feature extraction methodology, mathematical formulations, and execution examples for B2, see [README_B2.md](README_B2.md).
 
@@ -122,7 +122,7 @@ When your classification and clustering experiments finish, export your results 
 - `results/<module>/tables/classification_summary.csv`
 - `results/<module>/tables/clustering_metrics.csv`
 
-*(Replace `<module>` with your module name: `a1`, `a2`, `a3`, `b1`, `b2`, or `b3`.)*
+*(Replace `<module>` with your module name: `a1`, `FS2`, `a3`, `b1`, `b2`, or `b3`.)*
 
 ### Step 2: Expected Column Headers
 

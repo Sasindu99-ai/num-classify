@@ -1,4 +1,4 @@
-"""Comprehensive Classifier Evaluation, Comparison, and Error Analysis for Feature Set A2.
+"""Comprehensive Classifier Evaluation, Comparison, and Error Analysis for Feature Set FS2.
 
 Computes:
   - Macro, Weighted, and Micro Precision, Recall, and F1-Scores.
@@ -6,7 +6,7 @@ Computes:
   - Normalized confusion matrix heatmaps for all 10 models.
   - One-vs-Rest ROC curves and multi-class ROC-AUC.
   - Model leaderboard comparing accuracy, training time, latency, and memory.
-  - Detailed projection-loss error analysis contrasting A2 failure modes against 2-D CNN.
+  - Detailed projection-loss error analysis contrasting FS2 failure modes against 2-D CNN.
 """
 
 from pathlib import Path
@@ -32,30 +32,30 @@ from sklearn.metrics import (
 from sklearn.preprocessing import label_binarize
 
 from src.common.utils import (
-    MODELS_A2_DIR,
-    TABLES_A2_DIR,
-    FIGURES_A2_DIR,
-    CONFUSION_MATRICES_A2_DIR,
+    MODELS_FS2_DIR,
+    TABLES_FS2_DIR,
+    FIGURES_FS2_DIR,
+    CONFUSION_MATRICES_FS2_DIR,
     RANDOM_SEED,
     set_seed,
-    ensure_a2_directories,
+    ensure_fs2_directories,
 )
-from src.a2.features import load_a2_features, load_pathA_2D
+from src.FS2.features import load_fs2_features, load_pathA_2D
 
 
 def evaluate_all_classifiers():
     set_seed(RANDOM_SEED)
-    ensure_a2_directories()
+    ensure_fs2_directories()
 
     print("=" * 70)
     print("EVALUATING ALL 10 CLASSIFIERS ON ISOLATED TEST SET (10,000 SAMPLES)")
     print("=" * 70)
 
-    _, _, _, _, _, y_test = load_a2_features(standardized=True)
+    _, _, _, _, _, y_test = load_fs2_features(standardized=True)
     y_test_bin = label_binarize(y_test, classes=list(range(10)))
 
-    classical_pred_path = MODELS_A2_DIR / "classical_predictions.joblib"
-    neural_pred_path = MODELS_A2_DIR / "neural_predictions.npz"
+    classical_pred_path = MODELS_FS2_DIR / "classical_predictions.joblib"
+    neural_pred_path = MODELS_FS2_DIR / "neural_predictions.npz"
 
     if not classical_pred_path.exists():
         raise FileNotFoundError(f"Missing {classical_pred_path}. Run classical_models.py first.")
@@ -68,7 +68,7 @@ def evaluate_all_classifiers():
     all_models = {}
     for name, data in classical_data.items():
         all_models[name] = {
-            "type": "Classical (Feature Set A2)",
+            "type": "Classical (Feature Set FS2)",
             "y_pred": data["y_test_pred"],
             "y_proba": data["y_test_proba"],
             "val_acc": data["val_acc"],
@@ -78,7 +78,7 @@ def evaluate_all_classifiers():
         }
 
     all_models["Multilayer Perceptron (MLP)"] = {
-        "type": "Neural (Feature Set A2)",
+        "type": "Neural (Feature Set FS2)",
         "y_pred": neural_data["mlp_preds"],
         "y_proba": neural_data["mlp_probas"],
         "val_acc": float(neural_data["mlp_val_acc"]),
@@ -156,12 +156,12 @@ def evaluate_all_classifiers():
         plt.tight_layout()
 
         safe_name = name.lower().replace(" ", "_").replace("(", "").replace(")", "").replace("-", "_")
-        cm_path = CONFUSION_MATRICES_A2_DIR / f"cm_{safe_name}.png"
+        cm_path = CONFUSION_MATRICES_FS2_DIR / f"cm_{safe_name}.png"
         plt.savefig(cm_path, dpi=200)
         plt.close()
 
     df_summary = pd.DataFrame(summary_rows).sort_values(by="Test Accuracy (%)", ascending=False).reset_index(drop=True)
-    csv_summary_path = TABLES_A2_DIR / "classification_summary.csv"
+    csv_summary_path = TABLES_FS2_DIR / "classification_summary.csv"
     df_summary.to_csv(csv_summary_path, index=False)
     print(f"\nLeaderboard exported to: {csv_summary_path.resolve()}")
     print("\n" + df_summary.to_string(index=False))
@@ -190,7 +190,7 @@ def evaluate_all_classifiers():
     plt.grid(alpha=0.4, linestyle=":")
     plt.legend(loc="lower right", fontsize=10)
     plt.tight_layout()
-    roc_plot_path = FIGURES_A2_DIR / "roc_curves_comparison.png"
+    roc_plot_path = FIGURES_FS2_DIR / "roc_curves_comparison.png"
     plt.savefig(roc_plot_path, dpi=300)
     plt.close()
     print(f"ROC Curves figure saved to: {roc_plot_path.resolve()}")
@@ -200,33 +200,33 @@ def evaluate_all_classifiers():
     cnn_preds = all_models["Convolutional Neural Network (CNN)"]["y_pred"]
     _, _, _, _, X_test_2d, _ = load_pathA_2D()
 
-    a2_fail_cnn_pass = np.where((svm_preds != y_test) & (cnn_preds == y_test))[0]
-    print(f"Found {len(a2_fail_cnn_pass):,} samples where Feature Set A2 fails but 2-D CNN succeeds.")
+    fs2_fail_cnn_pass = np.where((svm_preds != y_test) & (cnn_preds == y_test))[0]
+    print(f"Found {len(fs2_fail_cnn_pass):,} samples where Feature Set FS2 fails but 2-D CNN succeeds.")
 
-    if len(a2_fail_cnn_pass) >= 4:
-        selected_indices = a2_fail_cnn_pass[:4]
+    if len(fs2_fail_cnn_pass) >= 4:
+        selected_indices = fs2_fail_cnn_pass[:4]
         fig, axes = plt.subplots(2, 4, figsize=(14, 7))
 
-        X_tr_raw, _, _, _, X_te_raw, _ = load_a2_features(standardized=False)
+        X_tr_raw, _, _, _, X_te_raw, _ = load_fs2_features(standardized=False)
 
         for col_idx, s_idx in enumerate(selected_indices):
             true_lbl = y_test[s_idx]
-            a2_pred_lbl = svm_preds[s_idx]
+            fs2_pred_lbl = svm_preds[s_idx]
             cnn_pred_lbl = cnn_preds[s_idx]
             raw_img = X_test_2d[s_idx, 0]
-            a2_vector = X_te_raw[s_idx]
+            fs2_vector = X_te_raw[s_idx]
 
             axes[0, col_idx].imshow(raw_img, cmap="gray", interpolation="nearest")
             axes[0, col_idx].set_title(
-                f"True: {true_lbl}\nA2 Pred: {a2_pred_lbl} | CNN: {cnn_pred_lbl}",
+                f"True: {true_lbl}\nFS2 Pred: {fs2_pred_lbl} | CNN: {cnn_pred_lbl}",
                 fontsize=10,
                 fontweight="bold",
-                color="red" if a2_pred_lbl != true_lbl else "green",
+                color="red" if fs2_pred_lbl != true_lbl else "green",
             )
             axes[0, col_idx].axis("off")
 
-            axes[1, col_idx].bar(range(28), a2_vector[:28], color="#ff7f0e", width=0.8, label="Row Sums")
-            axes[1, col_idx].bar(range(28, 56), a2_vector[28:], color="#1f77b4", width=0.8, label="Col Sums")
+            axes[1, col_idx].bar(range(28), fs2_vector[:28], color="#ff7f0e", width=0.8, label="Row Sums")
+            axes[1, col_idx].bar(range(28, 56), fs2_vector[28:], color="#1f77b4", width=0.8, label="Col Sums")
             axes[1, col_idx].set_title("56-Feature Ink Profile", fontsize=9)
             axes[1, col_idx].set_xticks([0, 28, 55])
             axes[1, col_idx].grid(axis="y", linestyle=":", alpha=0.5)
@@ -235,13 +235,13 @@ def evaluate_all_classifiers():
                 axes[1, col_idx].legend(loc="upper right", fontsize=8)
 
         plt.suptitle(
-            "Feature Set A2 Projection Ambiguity: Samples Misclassified by A2 but Correctly Resolved by 2-D CNN",
+            "Feature Set FS2 Projection Ambiguity: Samples Misclassified by FS2 but Correctly Resolved by 2-D CNN",
             fontsize=12,
             fontweight="bold",
             y=1.02,
         )
         plt.tight_layout()
-        err_analysis_path = FIGURES_A2_DIR / "misclassification_projection_analysis.png"
+        err_analysis_path = FIGURES_FS2_DIR / "misclassification_projection_analysis.png"
         plt.savefig(err_analysis_path, dpi=300, bbox_inches="tight")
         plt.close()
         print(f"Projection Loss Error Analysis saved to: {err_analysis_path.resolve()}")

@@ -1,4 +1,4 @@
-"""Unsupervised Learning and Clustering Models on Feature Set A2 (56 features).
+"""Unsupervised Learning and Clustering Models on Feature Set FS2 (56 features).
 
 Implements and evaluates 6 clustering algorithms strictly without class labels:
   1. k-Means Clustering
@@ -8,7 +8,7 @@ Implements and evaluates 6 clustering algorithms strictly without class labels:
   5. DBSCAN (Density-based clustering)
   6. Spectral Clustering
 
-Also investigates PCA dimensionality reduction on top of Feature Set A2 (56 -> 15 features).
+Also investigates PCA dimensionality reduction on top of Feature Set FS2 (56 -> 15 features).
 """
 
 from pathlib import Path
@@ -27,24 +27,24 @@ from sklearn.mixture import GaussianMixture
 from sklearn.decomposition import PCA
 
 from src.common.utils import (
-    MODELS_A2_DIR,
+    MODELS_FS2_DIR,
     RANDOM_SEED,
     set_seed,
-    ensure_a2_directories,
+    ensure_fs2_directories,
 )
-from src.a2.features import load_a2_features
+from src.FS2.features import load_fs2_features
 
 
 def run_clustering_algorithms(n_samples: int = 10000) -> dict:
-    """Fit all 6 clustering algorithms on standardized Feature Set A2."""
+    """Fit all 6 clustering algorithms on standardized Feature Set FS2."""
     set_seed(RANDOM_SEED)
-    ensure_a2_directories()
+    ensure_fs2_directories()
 
     print("=" * 70)
-    print(f"RUNNING UNSUPERVISED CLUSTERING ON FEATURE SET A2 (N = {n_samples:,})")
+    print(f"RUNNING UNSUPERVISED CLUSTERING ON FEATURE SET FS2 (N = {n_samples:,})")
     print("=" * 70)
 
-    _, _, _, _, X_data, y_true = load_a2_features(standardized=True)
+    _, _, _, _, X_data, y_true = load_fs2_features(standardized=True)
     if len(X_data) > n_samples:
         X_data = X_data[:n_samples]
         y_true = y_true[:n_samples]
@@ -164,8 +164,8 @@ def run_clustering_algorithms(n_samples: int = 10000) -> dict:
         "fit_time": t_spectral,
     }
 
-    # 7. PCA Dimensionality Reduction on A2 (56 -> 15 components)
-    print("\n---> 7. Investigating PCA Dimensionality Reduction on A2 (56 -> 15 components) ...")
+    # 7. PCA Dimensionality Reduction on FS2 (56 -> 15 components)
+    print("\n---> 7. Investigating PCA Dimensionality Reduction on FS2 (56 -> 15 components) ...")
     pca = PCA(n_components=15, random_state=RANDOM_SEED)
     X_pca = pca.fit_transform(X_data)
     var_explained = np.sum(pca.explained_variance_ratio_) * 100
@@ -174,7 +174,7 @@ def run_clustering_algorithms(n_samples: int = 10000) -> dict:
     kmeans_pca = KMeans(n_clusters=10, init="k-means++", n_init=10, random_state=RANDOM_SEED)
     labels_kmeans_pca = kmeans_pca.fit_predict(X_pca)
 
-    clustering_results["models"]["k-Means (PCA-15 on A2)"] = {
+    clustering_results["models"]["k-Means (PCA-15 on FS2)"] = {
         "labels": labels_kmeans_pca,
         "model": kmeans_pca,
         "n_clusters": 10,
@@ -182,7 +182,7 @@ def run_clustering_algorithms(n_samples: int = 10000) -> dict:
         "fit_time": t_kmeans,
     }
 
-    save_path = MODELS_A2_DIR / "clustering_results.joblib"
+    save_path = MODELS_FS2_DIR / "clustering_results.joblib"
     joblib.dump(clustering_results, save_path)
     print(f"\nSaved all clustering results to: {save_path.resolve()}")
     return clustering_results

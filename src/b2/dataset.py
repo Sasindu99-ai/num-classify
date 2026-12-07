@@ -6,7 +6,7 @@ import joblib
 
 from sklearn.preprocessing import StandardScaler
 
-from src.a2.augmentation import load_augmented_training_set
+from src.FS2.augmentation import load_augmented_training_set
 from src.common.data_loading import load_clean_partitions
 from src.common.utils import PROJECT_ROOT
 

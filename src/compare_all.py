@@ -1,7 +1,7 @@
 """
 Cross-Representation Aggregator & Master Leaderboard Generator.
 
-This script scans all representation subdirectories within `results/` (e.g. `a1`, `a2`, `a3`,
+This script scans all representation subdirectories within `results/` (e.g. `a1`, `FS2`, `a3`,
 `b1`, `b2`, `b3`) and compiles unified comparative leaderboards across all supervised
 classification and unsupervised clustering experiments conducted for the EE5130 Mini Project.
 
@@ -112,7 +112,7 @@ def main():
     print("Integration Status:")
     present_modules = sorted({p.parent.parent.name.upper() for p in results_root.glob("*/tables/*.csv")})
     print(f"  - Active modules detected: {', '.join(present_modules)}")
-    all_expected = ["A1", "A2", "A3", "B1", "B2", "B3"]
+    all_expected = ["A1", "FS2", "A3", "B1", "B2", "B3"]
     pending = [m for m in all_expected if m not in present_modules]
     if pending:
         print(f"  - Pending teammate modules: {', '.join(pending)}")

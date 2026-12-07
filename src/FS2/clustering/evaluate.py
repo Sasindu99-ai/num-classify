@@ -1,4 +1,4 @@
-"""Quantitative Evaluation of Clustering Models on Feature Set A2.
+"""Quantitative Evaluation of Clustering Models on Feature Set FS2.
 
 Computes:
   - Internal measures (unsupervised): Silhouette Score, Davies-Bouldin Index (DBI),
@@ -22,23 +22,23 @@ from sklearn.metrics import (
 )
 
 from src.common.utils import (
-    MODELS_A2_DIR,
-    TABLES_A2_DIR,
+    MODELS_FS2_DIR,
+    TABLES_FS2_DIR,
     RANDOM_SEED,
     set_seed,
-    ensure_a2_directories,
+    ensure_fs2_directories,
 )
 
 
 def evaluate_all_clustering():
     set_seed(RANDOM_SEED)
-    ensure_a2_directories()
+    ensure_fs2_directories()
 
     print("=" * 70)
-    print("QUANTITATIVE EVALUATION OF CLUSTERING ALGORITHMS ON FEATURE SET A2")
+    print("QUANTITATIVE EVALUATION OF CLUSTERING ALGORITHMS ON FEATURE SET FS2")
     print("=" * 70)
 
-    results_file = MODELS_A2_DIR / "clustering_results.joblib"
+    results_file = MODELS_FS2_DIR / "clustering_results.joblib"
     if not results_file.exists():
         raise FileNotFoundError(f"Missing {results_file}. Run cluster_models.py first.")
 
@@ -90,11 +90,11 @@ def evaluate_all_clustering():
         })
 
     df = pd.DataFrame(rows).sort_values(by="Adjusted Rand Index (ARI)", ascending=False).reset_index(drop=True)
-    csv_path = TABLES_A2_DIR / "clustering_metrics.csv"
+    csv_path = TABLES_FS2_DIR / "clustering_metrics.csv"
     df.to_csv(csv_path, index=False)
 
     print("\n" + "=" * 70)
-    print("CLUSTERING BENCHMARK LEADERBOARD (FEATURE SET A2)")
+    print("CLUSTERING BENCHMARK LEADERBOARD (FEATURE SET FS2)")
     print("=" * 70)
     print(df.to_string(index=False))
     print(f"\nSaved clustering benchmark table to: {csv_path.resolve()}")
