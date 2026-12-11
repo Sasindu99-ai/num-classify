@@ -1,0 +1,29 @@
+{
+  "seed": 42,
+  "val_size": 6000,
+  "n_copies": 2,
+  "n_train": 54000,
+  "n_val": 6000,
+  "n_test": 10000,
+  "n_train_augmented_total": 162000,
+  "augmentation": {
+    "rotation_deg": 10,
+    "shear": 0.2,
+    "scale": [
+      0.9,
+      1.1
+    ],
+    "shift_px": 2,
+    "elastic_prob": 0.3,
+    "elastic_alpha": 8.0,
+    "elastic_sigma": 4.0
+  },
+  "features": "A3: mean pixel value of 14 concentric square rings, ring = min(r,c,27-r,27-c)",
+  "scaler": "StandardScaler fitted on augmented training features only",
+  "python": "3.12.3",
+  "platform": "Linux-6.18.44-fc-v1252-x86_64-with-glibc2.39",
+  "numpy": "2.5.4",
+  "scipy": "1.18.1",
+  "sklearn": "1.9.1",
+  "pandas": "3.0.6"
+}
