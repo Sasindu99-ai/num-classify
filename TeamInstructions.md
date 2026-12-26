@@ -59,20 +59,22 @@ num-classify/
 
 ## 👥 2. Module Allocation & Scope
 
-The EE5130 project investigates two preprocessing paths and three feature representations:
+The EE5130 project investigates two phases across ten feature spaces (`FS1`–`FS10`): Phase 1 compares Raw Grayscale (`FS1`–`FS3`) vs. 1 px Binary Contours (`FS4`–`FS6`) at 784, 56, and 14 features; Phase 2 investigates Raw-only directional/learned spaces (`FS7`–`FS10`) collaboratively.
 
-| Path | Representation | Description | Features | Package Directory | Results Directory | Status |
-| :--- | :--- | :--- | :---: | :---: | :---: | :---: |
-| **Path A** (Raw Grayscale) | **A1** | Flattened Pixel Intensities | 784 | `src/a1/` | `results/a1/` | Teammate Module |
-| **Path A** (Raw Grayscale) | **FS2** | **Row + Column Sums & 2-D CNN** | **56** | **`src/FS2/`** | **`results/FS2/`** | **✅ Completed & Verified** |
-| **Path A** (Raw Grayscale) | **A3** | Concentric Ring Densities | 14 | `src/a3/` | `results/a3/` | Teammate Module |
-| **Path B** (Contours) | **B1** | Flattened Contour Pixels | 784 | `src/b1/` | `results/b1/` | Teammate Module |
-| **Path B** (Contours) | **B2** | Contour Row + Column Sums | 56 | `src/b2/` | `results/b2/` | **✅ Completed & Verified** |
-| **Path B** (Contours) | **B3** | Contour Concentric Rings | 14 | `src/b3/` | `results/b3/` | Teammate Module |
+| Phase | Path | Feature Space (Legacy Alias) | Description | Features | Package Directory | Results Directory | Status |
+| :--- | :--- | :--- | :--- | :---: | :---: | :---: | :---: |
+| **Phase 1** | Raw Grayscale | **FS1** (`a1`) | Flattened Pixel Intensities | 784 | `src/FS1/` | `results/FS1/` | ✅ Completed |
+| **Phase 1** | Raw Grayscale | **FS2** (`a2`) | Row + Column Sums & 2-D CNN | 56 | `src/FS2/` | `results/FS2/` | ✅ Completed |
+| **Phase 1** | Raw Grayscale | **FS3** (`a3`) | Concentric Ring Means | 14 | `src/FS3/` | `results/FS3/` | ✅ Completed |
+| **Phase 1** | 1 px Contour | **FS4** (`b1`) | Flattened Contour Pixels & 2-D CNN | 784 | `src/FS4/` | `results/FS4/` | ✅ Completed |
+| **Phase 1** | 1 px Contour | **FS5** (`b2`) | Contour Row + Column Sums | 56 | `src/FS5/` | `results/FS5/` | ✅ Completed |
+| **Phase 1** | 1 px Contour | **FS6** (`b3`) | Contour Concentric Ring Means | 14 | `src/FS6/` | `results/FS6/` | ✅ Completed |
+| **Phase 2** | Raw Grayscale | **FS7** | Horizontal Half-Concentric Rings | 28 | `src/FS7/` | `results/FS7/` | ✅ Completed |
+| **Phase 2** | Raw Grayscale | **FS8** | Vertical Half-Concentric Rings | 28 | `src/FS8/` | `results/FS8/` | ✅ Completed |
+| **Phase 2** | Raw Grayscale | **FS9** | Quadrant Concentric Rings | 56 | `src/FS9/` | `results/FS9/` | ✅ Completed |
+| **Phase 2** | Raw Grayscale | **FS10** | Deep Autoencoder + PCA Latent | 24 | `src/FS10/` | `results/FS10/` | ✅ Completed |
 
-👉 For an end-to-end reference implementation, mathematical formulations, and execution examples, see **[`README_FS2.md`](README_FS2.md)**.
-
-👉 For an end-to-end reference implementation, feature extraction methodology, mathematical formulations, and execution examples for B2, see [README_B2.md](README_B2.md).
+👉 For end-to-end reference implementations, see **[`README_FS2.md`](README_FS2.md)** and **[`README_FS5.md`](README_FS5.md)**.
 
 ---
 

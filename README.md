@@ -1,134 +1,91 @@
-# num-classify
+# num-classify — EE5130 MNIST Feature-Space Study
 
-Handwritten digit classification and exploration using the MNIST dataset.
+Comparative study of **supervised classification** and **unsupervised clustering** across **10 engineered and learned feature spaces** (`FS1`–`FS10`) on the handwritten digit **MNIST** dataset (60,000 train / 10,000 test; strict anti-leakage 54,000 / 6,000 / 10,000 split, `seed=42`).
 
----
-
-## 📌 Overview
-
-`num-classify` is a machine learning project focused on exploring, visualizing, and classifying handwritten digits (0–9) using the standard **MNIST** dataset. Built with Python 3.12 and modern scientific libraries, the project leverages [uv](https://github.com/astral-sh/uv) for fast, reproducible dependency management and virtual environment orchestration.
+- **Course:** EE5130 — Artificial Intelligence and Machine Learning (University of Peradeniya)
+- **Repository:** https://github.com/Sasindu99-ai/num-classify
+- **Final Technical Report:** [`docs/EE5130_Final_Report.docx`](docs/EE5130_Final_Report.docx)
 
 ---
 
-## 📁 Project Structure
+## Team & Work Distribution
+
+| Reg. No. | Name | Phase 1 Ownership (FS1–FS6) | Phase 2 (FS7–FS10) |
+| :--- | :--- | :--- | :--- |
+| `E/22/395` | R. Thilac | **FS1** — Raw 784 Flattened Pixels | Collaborative |
+| `E/22/282` | L.R.Y. Perera | **FS2** — Raw 56 Row+Column Sums (+ 2D Raw CNN) | Collaborative |
+| `E/22/370` | P.M.A. Senevirathna | **FS3** — Raw 14 Concentric Ring Means | Collaborative |
+| `E/22/285` | Y.D.S. Perera | **FS4** — Contour 784 Flattened Pixels (+ 2D Contour CNN) | Collaborative |
+| `E/22/446` | W.D.M.G.D.C. Wijewardhane | **FS5** — Contour 56 Row+Column Sums | Collaborative |
+| `E/22/445` | P.M.S.S. Wijethunga | **FS6** — Contour 14 Concentric Ring Means | Collaborative |
+
+---
+
+## Feature Spaces (`FS1`–`FS10`)
+
+| ID | Path | Representation | Dim | Phase | Legacy Alias |
+| :--- | :--- | :--- | :---: | :---: | :---: |
+| **FS1** | Raw Grayscale | Flattened Pixels | 784 | Phase 1 | `a1` |
+| **FS2** | Raw Grayscale | Row + Column Sums (+ 2D CNN baseline) | 56 | Phase 1 | `a2` |
+| **FS3** | Raw Grayscale | Concentric Ring Means | 14 | Phase 1 | `a3` |
+| **FS4** | 1 px Binary Contour | Flattened Contour Pixels (+ 2D CNN baseline) | 784 | Phase 1 | `b1` |
+| **FS5** | 1 px Binary Contour | Contour Row + Column Sums | 56 | Phase 1 | `b2` |
+| **FS6** | 1 px Binary Contour | Contour Concentric Ring Means | 14 | Phase 1 | `b3` |
+| **FS7** | Raw Grayscale | Horizontal Half-Concentric Rings (Top/Bottom) | 28 | Phase 2 | — |
+| **FS8** | Raw Grayscale | Vertical Half-Concentric Rings (Left/Right) | 28 | Phase 2 | — |
+| **FS9** | Raw Grayscale | Quadrant Concentric Rings (TL/TR/BL/BR) | 56 | Phase 2 | — |
+| **FS10** | Raw Grayscale | Deep Autoencoder + Orthogonal PCA Latent | 24 | Phase 2 | — |
+
+---
+
+## Repository Structure
 
 ```text
 num-classify/
 ├── data/
-│   └── raw/
-│       ├── mnist_train.csv     # Training dataset (60,000 samples)
-│       └── mnist_test.csv      # Testing dataset (10,000 samples)
-├── docs/                       # Project specifications and guidelines
+│   ├── raw/                  # Official MNIST CSVs (mnist_train.csv, mnist_test.csv)
+│   ├── processed/            # Clean stratified 54k/6k/10k splits (clean_partitions.npz)
+│   └── features/             # Extracted feature matrices per representation
 ├── src/
-│   └── visualize.ipynb         # Notebook for data loading & 28x28 pixel visualization
-├── .python-version             # Pinned Python version (3.12)
-├── pyproject.toml              # Project dependencies & metadata
-├── uv.lock                     # Deterministic dependency lockfile
-└── README.md                   # Project documentation
+│   ├── common/               # Shared seeding, paths, data loading & anti-leakage split
+│   ├── FS1/ ... FS10/        # Feature extraction, classification & clustering modules
+│   ├── report_tools/         # Summary Excel builder, cross-FS figure & DOCX report scripts
+│   └── compare_all.py        # Unified FS1-FS10 master leaderboard generator
+├── results/
+│   ├── FS1/ ... FS10/        # Tables, confusion matrices, projections & diagnostics per FS
+│   └── master_tables/        # Unified leaderboards, report_metrics.json & cross-FS figures
+├── summary/                  # FS1 - Analysis Summary.xlsx ... FS10 - Analysis Summary.xlsx
+├── plans/                    # Implementation and report generation plans
+├── docs/                     # Assignment specs, per-FS reports & EE5130_Final_Report.docx
+├── pyproject.toml            # Python >=3.12 dependencies (managed with uv)
+└── README.md
 ```
 
 ---
 
-## 🛠️ Prerequisites & Installation
-
-### 1. Install Git Tools (GitHub Desktop & Git LFS)
-
-Before cloning and setting up the repository, make sure you have installed the required Git tools:
-
-- **[GitHub Desktop](https://desktop.github.com/):** Simplifies cloning, branching, and commit management with an intuitive GUI. Download and install it from [desktop.github.com](https://desktop.github.com/).
-- **[Git LFS (Large File Storage)](https://git-lfs.com/):** Essential for versioning large files such as dataset CSVs and model checkpoints without bloating the Git history.
-  - Download and install from [git-lfs.com](https://git-lfs.com/), or install via Chocolatey:
-    ```powershell
-    choco install git-lfs
-    ```
-  - Once installed, initialize Git LFS on your system by running:
-    ```bash
-    git lfs install
-    ```
-
----
-
-### 2. Install Chocolatey & `uv` (Windows)
-
-This project uses **[uv](https://github.com/astral-sh/uv)** for fast, reliable package and environment management.
-
-Open **PowerShell as Administrator** and install [Chocolatey](https://chocolatey.org/):
+## Quickstart & Reproduction
 
 ```powershell
-Set-ExecutionPolicy Bypass -Scope Process -Force; [System.Net.ServicePointManager]::SecurityProtocol = [System.Net.ServicePointManager]::SecurityProtocol -bor 3072; iex ((New-Object System.Net.WebClient).DownloadString('https://community.chocolatey.org/install.ps1'))
-```
-
-Once Chocolatey is installed, install `uv`:
-
-```powershell
-choco install uv
-```
-
-> **Tip (Alternative Install):** You can also install `uv` directly using the official installer:
-> ```powershell
-> powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
-> ```
-> On macOS/Linux:
-> ```bash
-> curl -LsSf https://astral.sh/uv/install.sh | sh
-> ```
-
----
-
-### 3. Clone Repository & Set Up the Environment
-
-Clone the repository (via GitHub Desktop or CLI) and install all dependencies:
-
-```bash
-# Navigate to the project directory
-cd num-classify
-
-# Synchronize dependencies and configure virtual environment
+# 1. Install dependencies (Python >= 3.12)
 uv sync
+
+# 2. Generate shared stratified 54k / 6k / 10k splits
+.\.venv\Scripts\python.exe -m src.common.data_loading
+
+# 3. Run FS1 pipeline (example)
+.\.venv\Scripts\python.exe -m src.FS1.pipeline
+
+# 4. Run cross-FS comparator (updates results/master_tables/)
+.\.venv\Scripts\python.exe -m src.compare_all
+
+# 5. Rebuild Excel summaries, cross-FS figures, and final Word report
+.\.venv\Scripts\python.exe src/report_tools/update_excel_summaries.py
+.\.venv\Scripts\python.exe src/report_tools/build_report_assets.py
+.\.venv\Scripts\python.exe src/report_tools/generate_report.py
 ```
 
 ---
 
-## 🚀 Usage
+## License
 
-### Running Jupyter Notebook
-
-Launch Jupyter to explore the notebooks in `src/`:
-
-```bash
-uv run jupyter notebook
-```
-
-Alternatively, open `src/visualize.ipynb` directly in your favorite IDE (such as VS Code, Cursor, or PyCharm) using the `.venv` kernel created by `uv`.
-
-### Visualizing Digits
-
-The `src/visualize.ipynb` notebook loads the raw MNIST CSV data, reshapes 784 pixel intensity values into $28 \times 28$ grayscale images, and displays sample digits alongside their corresponding class labels.
-
----
-
-## 📊 Dataset Details
-
-The dataset files should be placed in `data/raw/` (downloaded from the provided Google Drive link or repository):
-
-- **Features:** 784 grayscale pixel values ($28 \times 28$), ranging from `0` to `255`.
-- **Target:** `label` representing the digit class ($0$ through $9$).
-- **Sets:**
-  - `mnist_train.csv`: Training samples
-  - `mnist_test.csv`: Evaluation samples
-
----
-
-## 📦 Dependencies
-
-- Python `>=3.12`
-- [NumPy](https://numpy.org/)
-- [Pandas](https://pandas.pydata.org/)
-- [Matplotlib](https://matplotlib.org/)
-- [Jupyter Notebook](https://jupyter.org/)
-
----
-
-## 📄 License
-
-This project is licensed under the [MIT License](LICENSE).
+MIT License — see [LICENSE](LICENSE).
