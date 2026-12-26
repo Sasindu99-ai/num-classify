@@ -1,0 +1,55 @@
+{
+  "recorded_results_source": "B1_handover_FULL.zip",
+  "recorded_archive_sha256": "d1bc0e731a164f30e00e33f4f9e03ab4abbfdf9dcbb74e6c279234c2c286c77b",
+  "repository_commit": "390c18c4ad6b6ed8415fc8bfcdb37bd535f0343a",
+  "scope": "B1 contour pixels: 784 binary values; CNN uses the same 28x28 contours",
+  "seed": 42,
+  "training_samples": 54000,
+  "validation_samples": 6000,
+  "test_samples": 10000,
+  "normalisation": "Raw pixels divided by 255 before contour extraction; contours already 0/1",
+  "contour_threshold": 100,
+  "erosion": "Pillow MinFilter(3)",
+  "augmentation": false,
+  "feature_scaler": null,
+  "classical_tuning_samples": 8000,
+  "training_diagnostic_samples": 2000,
+  "classifier_selection": "validation accuracy; settings frozen before final testing",
+  "selected_classifier": "CNN",
+  "selected_settings": {
+    "filters": [
+      16,
+      32
+    ],
+    "dropout": 0.3,
+    "learning_rate": 0.001
+  },
+  "selected_epoch": 10,
+  "clustering": {
+    "samples": 3000,
+    "source": "Random subset of the B1 training cohort only",
+    "PCA_components": 50,
+    "PCA_explained_variance_ratio_sum": 0.5563342571258545,
+    "selection": "Highest silhouette per algorithm; true labels used only afterwards",
+    "selected_configurations": {
+      "K-means": "K-means|8",
+      "Hierarchical (Ward)": "Hierarchical (Ward)|10"
+    },
+    "space_for_internal_scores": "same PCA-transformed space for both methods"
+  },
+  "recorded_software": {
+    "numpy": "2.4.6",
+    "pandas": "2.2.3",
+    "scipy": "1.16.3",
+    "scikit-learn": "1.6.1",
+    "Pillow": "13.0.0",
+    "torch": "2.14.1+cu130"
+  },
+  "recorded_python": "3.13.16",
+  "recorded_platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "recorded_CNN_device": "cuda",
+  "GPU_model": "not recorded",
+  "current_notebook": "src/b1/B1_MNIST_Project.ipynb",
+  "current_python_program": "src/b1/experiment.py",
+  "note": "Code has been reorganised into notebook stages and a Python entry point. Original recorded results are retained without retraining."
+}

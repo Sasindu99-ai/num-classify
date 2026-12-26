@@ -1,0 +1,77 @@
+{
+  "pipeline_version": "b1-colab-1.0",
+  "config": {
+    "mode": "full",
+    "seed": 42,
+    "quick_train": 5000,
+    "quick_validation": 1000,
+    "tuning_train_limit": 8000,
+    "knn_values": [
+      3,
+      5,
+      7
+    ],
+    "svm_kernel": "linear",
+    "svm_c_values": [
+      0.1,
+      1.0,
+      10.0
+    ],
+    "svm_max_iter": 20000,
+    "cnn_batch_size": 128,
+    "cnn_full_epochs": 12,
+    "cnn_quick_epochs": 2,
+    "cnn_patience": 3,
+    "cnn_trials": [
+      {
+        "filters": [
+          16,
+          32
+        ],
+        "dropout": 0.3,
+        "learning_rate": 0.001
+      },
+      {
+        "filters": [
+          32,
+          64
+        ],
+        "dropout": 0.3,
+        "learning_rate": 0.001
+      },
+      {
+        "filters": [
+          32,
+          64
+        ],
+        "dropout": 0.5,
+        "learning_rate": 0.001
+      },
+      {
+        "filters": [
+          32,
+          64
+        ],
+        "dropout": 0.5,
+        "learning_rate": 0.0003
+      }
+    ],
+    "cluster_quick_samples": 1000,
+    "cluster_full_samples": 3000,
+    "cluster_pca_components": 50,
+    "cluster_k_values": [
+      8,
+      10,
+      12
+    ],
+    "enable_cnn": true
+  },
+  "repository_commit": "390c18c4ad6b6ed8415fc8bfcdb37bd535f0343a",
+  "source_sha256": "13ef6d5dbcbc7aea754b08f25ba555da1a9fe989837611c1babf0b692be22234",
+  "team_input_sha256": {
+    "src/b2/contours.py": "61366549c7083a37beaa2a3c91ddadcf5c8549edfe586f040bf52670b1980079",
+    "src/common/data_loading.py": "f49f2d78d38e0b4462ff80a113ed7821222e25e1bb8ec23573dcd071d8cb7c1d",
+    "data/raw/mnist_train.csv": "06e64b0bf65de89c522348319ce5f63f43fb1cb40e1ce3c2ff43c1d3b8a0e14c",
+    "data/raw/mnist_test.csv": "c5adfcc9ce29069f8a988a6af1dcdc009bba975d2c98a52233661f79d880292b"
+  }
+}
