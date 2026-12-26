@@ -849,29 +849,11 @@ def _build_toc_and_abstract(doc: Document, bundle: dict) -> None:
 
     p_hint = doc.add_paragraph()
     p_hint.paragraph_format.space_after = Pt(8)
-    rh = p_hint.add_run("(Open in Microsoft Word and press F9 / 'Update Field' if page numbers require refresh.)")
+    rh = p_hint.add_run("(Live Table of Contents updated via Microsoft Word. Press F9 / 'Update Field' after any future edits.)")
     rh.font.name = "Calibri"
     rh.font.size = Pt(8.2)
     rh.font.italic = True
     rh.font.color.rgb = RGB_MUTED
-
-    _add_styled_table(
-        doc,
-        ["Section", "Title", "Focus"],
-        [
-            ["—", "Executive Summary", "Headline findings across all 10 feature spaces (FS1–FS10)"],
-            ["1", "Introduction and Objectives", "Project aims and five guiding research questions"],
-            ["2", "Experimental Setup, Pipelines & Work Distribution", "Anti-leakage splits, augmentations, Path A/B, team allocation"],
-            ["3", "Investigation Narrative & Decisions", "Five evidence-driven observations connecting Phase 1 to Phase 2"],
-            ["4", "Per-Feature-Space Analysis (4.1–4.10)", "FS1–FS10 profiles, classification, clustering, figures & winners"],
-            ["5", "Cross-Feature-Space Comparison & Discussion", "Master table, Pareto frontier, cost trade-offs & model bias"],
-            ["6", "Conclusions, Limitations & Future Work", "Synthesis, methodological limits & next research directions"],
-            ["7", "References (IEEE Style)", "Datasets, libraries, and foundational ML publications"],
-            ["8", "Reproducibility & GitHub Repository Guide", "Directory layout, environment setup, CLI commands & summaries"],
-        ],
-        col_widths=[0.75, 2.85, 3.45],
-        font_size=8.6,
-    )
 
     fs = bundle["feature_spaces"]
     fs10_acc = fs["FS10"]["best_classifier_feature_only"]["test_acc"]
@@ -880,7 +862,7 @@ def _build_toc_and_abstract(doc: Document, bundle: dict) -> None:
     fs9_acc = fs["FS9"]["best_classifier_feature_only"]["test_acc"]
     fs2_cnn = fs["FS2"]["best_2d_cnn"]["test_acc"]
 
-    _add_h1(doc, "Executive Summary", page_break=False)
+    _add_h1(doc, "Executive Summary", page_break=True)
     _add_body(
         doc,
         "This technical report presents a systematic, evidence-based investigation of supervised digit classification (Part A) "
@@ -1214,8 +1196,8 @@ def _build_section_5(doc: Document, bundle: dict, figs: FigCounter, tabs: TabCou
     _add_h1(doc, "5. Cross-Feature-Space Comparative Analysis and Discussion", page_break=True)
     _add_body(
         doc,
-        "Bringing all ten feature spaces onto a single unified benchmark exposes clear structural laws governing handwritten digit recognition. "
-        "Table below summarizes the best feature-vector classifier, optional unreduced 2D CNN baseline, and best unsupervised clustering method across FS1–FS10."
+        f"Bringing all ten feature spaces onto a single unified benchmark exposes clear structural laws governing handwritten digit recognition. "
+        f"Table {tabs.n + 1} summarizes the best feature-vector classifier, optional unreduced 2D CNN baseline, and best unsupervised clustering method across FS1–FS10."
     )
 
     fs = bundle["feature_spaces"]

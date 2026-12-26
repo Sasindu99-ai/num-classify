@@ -581,10 +581,10 @@ def make_fig03_pareto(bundle: dict) -> None:
 
     color_map = {"Phase 1 Raw": NAVY, "Phase 1 Contour": AMBER, "Phase 2 Directional": TEAL, "Phase 2 Learned (AE)": CORAL}
     offsets = {
-        "FS1": (-48, -14),
-        "FS2": (-56, -15),
+        "FS1": (-62, -16),
+        "FS2": (-108, 0),
         "FS3": (8, -12),
-        "FS4": (-55, 8),
+        "FS4": (-62, 10),
         "FS5": (8, -12),
         "FS6": (8, 8),
         "FS7": (8, 8),
@@ -638,7 +638,7 @@ def make_fig04_clustering(bundle: dict) -> None:
     codes = [f"FS{i}" for i in range(1, 11)]
     aris = [fs[c]["best_clustering_ari"]["ari"] for c in codes]
     nmis = [fs[c]["best_clustering_nmi"]["nmi"] for c in codes]
-    algs = [fs[c]["best_clustering_ari"]["algorithm"].replace(" Clustering", "").replace("Gaussian Mixture Model (GMM)", "GMM").replace("Agglomerative (Ward)", "Ward") for c in codes]
+    algs = [fs[c]["best_clustering_ari"]["algorithm"].replace(" Clustering", "").replace("Gaussian Mixture Model (GMM)", "GMM").replace("Agglomerative (Ward)", "Ward").replace("Hierarchical (Ward)", "Ward").replace("Agglomerative", "Agglom.") for c in codes]
 
     x = np.arange(len(codes))
     w = 0.37
