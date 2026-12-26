@@ -81,9 +81,9 @@ def main():
         subprocess.run(['git','-C',str(ROOT),'lfs','install','--local'],check=True)
         subprocess.run(['git','-C',str(ROOT),'lfs','pull','--include=data/raw/mnist_train.csv,data/raw/mnist_test.csv','--exclude='],check=True)
 
-    RESULTS = ROOT/'results/b1'
+    RESULTS = ROOT/'results/FS4'
     TABLES, FIGURES, MODELS = [RESULTS/name for name in ['tables','figures','models']]
-    FEATURES = ROOT/'data/features/b1'
+    FEATURES = ROOT/'data/features/FS4'
     for folder in [TABLES,FIGURES,MODELS,FEATURES]: folder.mkdir(parents=True,exist_ok=True)
 
     def save_figure(name):

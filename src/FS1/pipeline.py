@@ -1,9 +1,9 @@
 
-from src.a1.feature_extraction import prepare_features
-from src.a1.sanity_check import verify_features
-from src.a1.classification import train_models
-from src.a1.clustering import run_clustering
-from src.a1.evaluation import evaluate
+from src.FS1.feature_extraction import prepare_features
+from src.FS1.sanity_check import verify_features
+from src.FS1.classification import train_models
+from src.FS1.clustering import run_clustering
+from src.FS1.evaluation import evaluate
 
 
 def main():

@@ -3,7 +3,7 @@ import numpy as np
 
 
 def verify_features():
-    data = np.load("data/features/a1/raw784.npz")
+    data = np.load("data/features/FS1/raw784.npz")
 
     expected = {
         "train": 54000,

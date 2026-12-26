@@ -1,6 +1,6 @@
 # EE5130 Mini Project: Feature Set B2 – Contour Row & Column Sums Documentation
 
-> **Module:** `src.b2` — Path B (Binary Contours) & Feature Set B2 (56 Contour Row + Column Sums)  
+> **Module:** `src.FS5` — Path B (Binary Contours) & Feature Set B2 (56 Contour Row + Column Sums)  
 > **Course:** EE5130 Artificial Intelligence and Machine Learning  
 > **Assigned Portion:** Path B – Feature Set B2  
 > **Dataset:** MNIST Handwritten Digits
@@ -133,49 +133,49 @@ All commands are executed from the project root (`num-classify/`).
 python -m src.common.data_loading
 
 # 2. Prepare the B2 contour dataset
-python -m src.b2.dataset
+python -m src.FS5.dataset
 
 # 3. Verify contour extraction and feature preparation
-python -m src.b2.verify_phase1
+python -m src.FS5.verify_phase1
 ```
 
 ### 2. Phase 2: Supervised Classification (Part A)
 
 ```bash
 # 4. Train eight classical classification models
-python -m src.b2.classification.classical_models
+python -m src.FS5.classification.classical_models
 
 # 5. Train the B2 Multilayer Perceptron
-python -m src.b2.classification.neural_models
+python -m src.FS5.classification.neural_models
 
 # 6. Evaluate classification models and generate performance outputs
-python -m src.b2.classification.evaluate
+python -m src.FS5.classification.evaluate
 
 # 7. Generate MLP learning curves
-python -m src.b2.classification.learning_curves
+python -m src.FS5.classification.learning_curves
 ```
 
 ### 3. Phase 3: Unsupervised Clustering (Part B)
 
 ```bash
 # 8. Run clustering experiments
-python -m src.b2.clustering.experiment
+python -m src.FS5.clustering.experiment
 
 # 9. Evaluate clustering performance
-python -m src.b2.clustering.evaluation
+python -m src.FS5.clustering.evaluation
 
 # 10. Generate clustering visualizations
-python -m src.b2.clustering.visualizations
+python -m src.FS5.clustering.visualizations
 ```
 
 ### 4. Phase 4: DBSCAN Parameter Investigation
 
 ```bash
 # 11. Generate the k-distance plot
-python -m src.b2.clustering.dbscan_k_distance
+python -m src.FS5.clustering.dbscan_k_distance
 
 # 12. Investigate DBSCAN parameter combinations
-python -m src.b2.clustering.dbscan_tuning
+python -m src.FS5.clustering.dbscan_tuning
 ```
 
 ---

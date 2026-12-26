@@ -1,10 +1,10 @@
 
 import numpy as np
 from pathlib import Path
-from src.a1.preprocessing import load_data
+from src.FS1.preprocessing import load_data
 
 
-OUTPUT = Path("data/features/a1")
+OUTPUT = Path("data/features/FS1")
 
 
 def extract_features(images):
