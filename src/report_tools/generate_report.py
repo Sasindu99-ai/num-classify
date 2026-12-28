@@ -10,6 +10,7 @@ Usage:
 from pathlib import Path
 import json
 import math
+import sys
 from docx import Document
 from docx.enum.table import WD_ALIGN_VERTICAL, WD_TABLE_ALIGNMENT
 from docx.enum.text import WD_ALIGN_PARAGRAPH
@@ -21,7 +22,7 @@ from docx.shared import Inches, Pt, RGBColor
 ROOT = Path(__file__).resolve().parents[2]
 METRICS_PATH = ROOT / "results" / "master_tables" / "report_metrics.json"
 CROSS_FIG_DIR = ROOT / "results" / "master_tables" / "figures"
-OUT_DOCX = ROOT / "docs" / "EE5130_Final_Report.docx"
+OUT_DOCX = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "docs" / "EE5130_Final_Report.docx"
 
 # Palette
 HEX_NAVY = "1F3A5F"
@@ -81,7 +82,8 @@ FS_NARRATIVE = {
             "FS2 compresses each 28×28 grayscale image by 14× into a 56-dimensional marginal ink profile: 28 horizontal row sums followed by 28 vertical column sums "
             "computed on [0, 1] intensities. Unlike binary contours, continuous grayscale sums preserve anti-aliasing energy and stroke thickness. "
             "However, marginal summation is fundamentally non-injective: it records how much ink falls in each row and column, discarding exact joint (x, y) intersections. "
-            "An unreduced 2D CNN baseline on the full 28×28 raw images is also reported separately for reference."
+            "An unreduced 2D CNN baseline on the full 28×28 raw images is also reported separately for reference. "
+            "The class-conditional row/column profiles below immediately reveal why digits 0 and 1 separate cleanly at first glance, while 3, 5, and 8 track nearly overlapping marginal curves."
         ),
         "cls_note": (
             "On the 56D marginal profiles, tree-boosting (Gradient Boosting) and neural (MLP) models strongly outperform linear models and Naive Bayes, "
@@ -108,7 +110,8 @@ FS_NARRATIVE = {
             "FS3 achieves the highest compression of the study (56×, from 784 down to 14 features) by partitioning the 28×28 grid into 14 concentric square rings "
             "from the outer border (ring 0, 108 pixels) inward to the central 2×2 block (ring 13, 4 pixels). Taking the mean intensity per ring equalizes scale "
             "across unequal ring areas. Crucially, concentric rings encode radial distance from the image center only — discarding angular orientation, left/right polarity, "
-            "and top/bottom polarity entirely. Outer rings 0–3 are largely blank due to MNIST's 20×20 centering, concentrating variance in the middle-to-inner rings."
+            "and top/bottom polarity entirely. Outer rings 0–3 are largely blank due to MNIST's 20×20 centering, concentrating variance in the middle-to-inner rings. "
+            "As shown in the class-conditional density profile below, only digits 0, 1, and 7 follow distinct radial trajectories, while the ±1 std envelopes of 2, 3, 4, 5, 6, 8, and 9 overlap heavily across inner rings."
         ),
         "cls_note": (
             "Three fundamentally distinct model families — MLP, Random Forest, and Histogram Gradient Boosting — converge on a tight ~65.5–65.8% ceiling, "
@@ -163,7 +166,8 @@ FS_NARRATIVE = {
             "FS5 (legacy B2) is the 1 px binary contour twin of FS2: 28 horizontal row edge-pixel counts plus 28 vertical column edge-pixel counts (56D). "
             "Whereas FS2 sums continuous grayscale intensities, FS5 counts discrete boundary pixels per row and column. "
             "Because hollowing a 2–3 px stroke into two parallel 1 px edges correlates tightly with the original stroke width and length, "
-            "FS5 preserves similar marginal profile shapes to FS2 — but loses subtle pen-pressure/anti-aliasing shading."
+            "FS5 preserves similar marginal profile shapes to FS2 — but loses subtle pen-pressure/anti-aliasing shading. "
+            "The mean edge-count profiles below confirm near-identical inter-class geometry to FS2, visually explaining why FS5 tracks FS2 so closely across all classifiers."
         ),
         "cls_note": (
             "Remarkably, FS5 mirrors FS2 almost step-for-step across all 9 classifiers, trailing FS2 by only ~1.0–2.2 pp among top models. "
@@ -188,7 +192,9 @@ FS_NARRATIVE = {
         "profile": (
             "FS6 (legacy B3) is the 1 px binary contour twin of FS3: mean density of 1 px boundary pixels across the same 14 concentric square rings (56× compression). "
             "Although FS6 shares the exact radial symmetry bottleneck of FS3 (blindness to angular location along each ring), "
-            "1 px binary edges remove variable stroke darkness/ink fill thickness, sharpening the radial boundary signature of loops vs. open stems."
+            "1 px binary edges remove variable stroke darkness/ink fill thickness, sharpening the radial boundary signature of loops vs. open stems. "
+            "Notice in the density curves below how digit 0 peaks sharply at mid-rings R07–R08 before plunging toward the hollow center, digit 1 rises monotonically into R13, "
+            "yet 3/5/6/8/9 remain tightly bundled with wide overlapping ±1 std bands."
         ),
         "cls_note": (
             "Interestingly, FS6 slightly edges out its raw twin FS3 across the top models: Gradient Boosting reaches 70.92% (vs. FS3's 65.53%), "
@@ -215,7 +221,8 @@ FS_NARRATIVE = {
             "FS7 marks the start of Phase 2 (collaborative, raw grayscale only). Retaining the exact 14 concentric square rings from FS3, "
             "FS7 splits every ring horizontally along the vertical midline (r < 14 vs. r ≥ 14) into Top and Bottom halves, yielding 28 features (28× compression). "
             "This single geometric cut breaks vertical (top-bottom) symmetry while preserving complete grayscale stroke intensity — directly testing "
-            "how much accuracy is recovered by adding one bit of vertical polarity."
+            "how much accuracy is recovered by adding one bit of vertical polarity. "
+            "The side-by-side Top vs. Bottom profiles below make this symmetry breaking unmistakable: digits 6 and 9 (and 7 vs. 2) swap high- and low-density halves cleanly across R05–R12."
         ),
         "cls_note": (
             "The result is dramatic: adding just 14 features to break top-bottom symmetry leaps peak test accuracy from 65.76% (FS3) to 87.40% (+21.64 pp) "
@@ -239,7 +246,8 @@ FS_NARRATIVE = {
         "profile": (
             "FS8 is the orthogonal twin of FS7: each of the 14 raw concentric square rings is split vertically along the horizontal midline (c < 14 vs. c ≥ 14) "
             "into Left and Right halves (28D, 28× compression). This breaks horizontal (left-right) symmetry while leaving vertical (top-bottom) symmetry intact, "
-            "providing a controlled scientific comparison of whether vertical polarity (FS7) or horizontal polarity (FS8) carries more digit information."
+            "providing a controlled scientific comparison of whether vertical polarity (FS7) or horizontal polarity (FS8) carries more digit information. "
+            "In the Left vs. Right profiles below, right-heavy digits (such as 3, 7, and 9) diverge clearly from balanced or left-leaning shapes (such as 6 and 4)."
         ),
         "cls_note": (
             "Supervised accuracy jumps +21.30 pp over FS3 (65.76%→87.06% with 1D CNN), virtually tying FS7 (87.40%, Δ = 0.34 pp). "
@@ -264,7 +272,8 @@ FS_NARRATIVE = {
             "FS9 synthesizes FS7 and FS8 by partitioning all 14 concentric square rings across BOTH midlines into four quadrants: "
             "Top-Left (TL), Top-Right (TR), Bottom-Left (BL), and Bottom-Right (BR), producing 4 × 14 = 56 raw grayscale features (14× compression). "
             "Crucially, FS9 has the exact same dimensionality (56D) as FS2 (Row+Column Sums) — enabling a completely fair apples-to-apples test "
-            "of 2D quadrant-radial geometry versus 1D marginal projections."
+            "of 2D quadrant-radial geometry versus 1D marginal projections. "
+            "The 2×2 quadrant profiles below display markedly wider mean separation across all ten digit classes than any prior handcrafted ring representation."
         ),
         "cls_note": (
             "Combining vertical and horizontal symmetry breaking unleashes a huge leap: MLP reaches 95.90% test accuracy (0.9586 macro F1, 0.9988 ROC-AUC), "
@@ -289,7 +298,8 @@ FS_NARRATIVE = {
             "FS10 tests the central Phase 2 question: can a learned non-linear latent space outperform every handcrafted feature representation at even LOWER dimensionality? "
             "A symmetric PyTorch Deep Autoencoder (784 → 512 → 128 → 24 → 128 → 512 → 784) is trained strictly on the clean 54,000-sample training set (zero validation/test leakage). "
             "An orthogonal PCA rotation is then fitted on the clean 24D latent vectors to order components comp_00..comp_23 by descending variance — achieving "
-            "32.7× compression (from 784 down to just 24 features!)."
+            "32.7× compression (from 784 down to just 24 features!). "
+            "The component profile curves below show large, alternating positive/negative mean excursions across C00–C11 with far cleaner class separation than raw rings — directly explaining why even linear models and Gaussian Naive Bayes jump sharply on FS10."
         ),
         "cls_note": (
             "FS10 delivers extraordinary supervised performance across EVERY single model family: MLP hits 99.00% test accuracy (only 100 errors in 10,000 images, "
@@ -1053,6 +1063,42 @@ def _build_section_3(doc: Document, bundle: dict, figs: FigCounter) -> None:
     )
 
 
+PROFILE_FIGURES = {
+    "FS2": (
+        "results/FS2/figures/feature_density_profile.png",
+        "FS2 class-conditional row and column ink sum profiles (54,000 clean training images). Digits 0 and 1 separate cleanly while 3, 5, and 8 closely overlap.",
+    ),
+    "FS3": (
+        "results/FS3/figures/feature_density_profile.png",
+        "FS3 class-conditional concentric ring density profiles: (a) mean only and (b) mean ± 1 std across R00–R13. Overlapping inner-ring bands expose radial symmetry collapse.",
+    ),
+    "FS5": (
+        "results/FS5/figures/feature_density_profile.png",
+        "FS5 class-conditional contour row and column edge-count profiles (54,000 clean training images), mirroring FS2's inter-class geometry.",
+    ),
+    "FS6": (
+        "results/FS6/2_ring_feature_profile_report.png",
+        "FS6 class-conditional contour concentric ring density profiles: (a) mean only and (b) mean ± 1 std across R00–R13. Digit 0 peaks mid-ring (hollow interior) while 1 peaks at R13.",
+    ),
+    "FS7": (
+        "results/FS7/2_ring_feature_profile_report.png",
+        "FS7 class-conditional Top vs. Bottom half-ring profiles (28D), illustrating vertical symmetry breaking (e.g., 6 vs. 9 and 7 vs. 2 swap dominant halves).",
+    ),
+    "FS8": (
+        "results/FS8/2_ring_feature_profile_report.png",
+        "FS8 class-conditional Left vs. Right half-ring profiles (28D), illustrating horizontal symmetry breaking across digits.",
+    ),
+    "FS9": (
+        "results/FS9/2_ring_feature_profile_report.png",
+        "FS9 four-quadrant (TL, TR, BL, BR) class-conditional ring density profiles (56D), showing substantially wider linear class separation than unsplit or half rings.",
+    ),
+    "FS10": (
+        "results/FS10/2_component_profile_report.png",
+        "FS10 class-conditional profiles for the top 12 ordered Deep Autoencoder + PCA components: (a) mean only and (b) mean ± 1 std, revealing strong orthogonal class separation.",
+    ),
+}
+
+
 def _build_fs_section(doc: Document, fs_code: str, idx: int, meta: dict, figs: FigCounter, tabs: TabCounter) -> None:
     narr = FS_NARRATIVE[fs_code]
     _add_h2(
@@ -1081,6 +1127,12 @@ def _build_fs_section(doc: Document, fs_code: str, idx: int, meta: dict, figs: F
         rv.font.color.rgb = RGB_MUTED
 
     _add_body(doc, narr["profile"], bold_prefix="Feature Construction & Distribution Profile. ")
+
+    if fs_code in PROFILE_FIGURES:
+        prof_rel, prof_cap = PROFILE_FIGURES[fs_code]
+        prof_path = ROOT / prof_rel
+        if prof_path.exists():
+            _add_single_figure(doc, prof_path, figs.next(), prof_cap, width_in=6.55)
 
     # Classification Table
     cls_rows = meta["classification"]

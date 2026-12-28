@@ -12,6 +12,7 @@ Checks:
 
 from pathlib import Path
 import re
+import sys
 import warnings
 import openpyxl
 import pandas as pd
@@ -20,7 +21,7 @@ from docx import Document
 warnings.filterwarnings("ignore", category=UserWarning, module="openpyxl")
 
 ROOT = Path(__file__).resolve().parents[2]
-DOCX_PATH = ROOT / "docs" / "EE5130_Final_Report.docx"
+DOCX_PATH = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "docs" / "EE5130_Final_Report.docx"
 SUMMARY_DIR = ROOT / "summary"
 MASTER_DIR = ROOT / "results" / "master_tables"
 
